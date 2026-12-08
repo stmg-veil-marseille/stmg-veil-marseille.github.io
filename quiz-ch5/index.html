@@ -24,6 +24,11 @@ input,select{width:100%;padding:12px;border:2px solid var(--line);border-radius:
 .prog{height:8px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin-bottom:12px}.prog i{display:block;height:100%;background:var(--sun);transition:.3s}
 .score{font-family:Fraunces,serif;font-size:60px;color:var(--pri);text-align:center;margin:0}
 .mut{color:var(--mute);font-size:14px}.err{color:var(--ko);font-weight:800;margin-top:8px}
+.brand{background:#fff;border-radius:20px;padding:12px 16px;display:flex;align-items:center;gap:14px;margin-bottom:12px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.brand img{height:64px;width:auto}.brand div{font-size:14px;line-height:1.35}.brand b{display:block;font-size:16px;color:var(--navy)}
+.regles{background:#fff6e0;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:15px}.regles h3{margin:0 0 6px;font-size:16px}.regles ol{margin:0;padding-left:20px}.regles li{margin:4px 0}
+.rapp{margin-top:12px;background:rgba(255,255,255,.12);color:#fff;border-radius:14px;padding:10px 14px;font-size:13.5px;line-height:1.45}
+@media(max-width:420px){.brand img{height:48px}}
 .rule{background:#fff6e0;border-radius:12px;padding:10px 12px;font-size:15px}
 .warn{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:min(92%,600px);background:var(--ko);color:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:9;font-weight:700}
 .warn button{display:block;margin-top:8px;border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:900;background:#fff;color:var(--ko);cursor:pointer}
@@ -67,14 +72,22 @@ document.addEventListener("visibilitychange",()=>document.hidden?out():back());
 window.addEventListener("blur",out);window.addEventListener("focus",back);window.addEventListener("pagehide",out);
 function exclu(){
  actif=false;clearInterval(timerId);document.querySelectorAll(".warn").forEach(x=>x.remove());
- app.innerHTML=`<div class="top"><span>${esc(me.nom||"")} · ${esc(me.classe||"")}</span><span>Exclu</span></div><div class="card" style="text-align:center"><p style="font-size:60px;margin:0">🚫</p><h2>Tu es exclu du quiz</h2><p>Tu as quitté la page plus de ${MAXS} fois (changement d'onglet ou d'application). Ton professeur en est informé.</p><p class="mut">Score au moment de l'exclusion : ${ans.filter(a=>a===1).length} / ${Q.questions.length}</p></div>`;
+ app.innerHTML=BRAND+`<div class="top"><span>${esc(me.nom||"")} · ${esc(me.classe||"")}</span><span>Exclu</span></div><div class="card" style="text-align:center"><p style="font-size:60px;margin:0">🚫</p><h2>Tu es exclu du quiz</h2><p>Tu as quitté la page plus de ${MAXS} fois (changement d'onglet ou d'application). Ton professeur en est informé.</p><p class="mut">Score au moment de l'exclusion : ${ans.filter(a=>a===1).length} / ${Q.questions.length}</p></div>`;
 }
+const BRAND=`<div class="brand"><img src="logo-simone-veil.png" alt="Logo du lycée Simone Veil, Marseille"><div><b>Lycée Simone Veil · Marseille</b>Questionnaire proposé par M. Bensaad, professeur agrégé d'économie-gestion</div></div>`;
+const RAPPEL=()=>`<div class="rapp">📋 <b>Rappel des règles</b> · reste sur cette page · sorties : <b>${sorties}/${MAXS}</b> (exclusion à la ${MAXS+1}<sup>e</sup>) · une seule tentative · pas de 2<sup>e</sup> appareil · le chrono ne s'arrête pas.</div>`;
 function left(){return Math.max(0,Q.duree-Math.floor((Date.now()-start)/1000))}
 function tick(){const el=document.getElementById("tm");if(!el)return;const l=left();el.textContent=`⏱ ${Math.floor(l/60)}:${String(l%60).padStart(2,"0")}`;el.classList.toggle("low",l<60);if(l<=0){clearInterval(timerId);finish(true)}}
 function reg(){
- app.innerHTML=`<div class="top"><span>STMG Veil Marseille</span><span>Séance ${esc(sess)}</span></div><div class="card">
+ app.innerHTML=BRAND+`<div class="top"><span>STMG Veil Marseille</span><span>Séance ${esc(sess)}</span></div><div class="card">
  <h1>${esc(Q.titre)}</h1><p class="mut">${Q.questions.length} questions · ${Math.round(Q.duree/60)} minutes maximum · une seule tentative. Ta réponse est envoyée à ton professeur.</p>
- <p class="rule">🔒 <b>Règle :</b> ne quitte pas cette page pendant le quiz (autre onglet, autre application, écran verrouillé). <b>${MAXS} sorties maximum</b> : à la ${MAXS+1}<sup>e</sup>, tu es exclu du jeu.</p>
+ <div class="regles"><h3>📋 Règles du jeu</h3><ol>
+ <li><b>${Q.questions.length} questions, ${Math.round(Q.duree/60)} minutes maximum</b> : le chrono démarre dès que tu commences et ne s'arrête pas.</li>
+ <li><b>Une seule tentative</b>, avec ton vrai prénom et ta classe : ton professeur voit tes réponses en direct.</li>
+ <li><b>Ne quitte pas cette page</b> : changer d'onglet ou d'application, verrouiller l'écran ou fermer la page compte comme une sortie.</li>
+ <li><b>${MAXS} sorties maximum</b> (avertissement à chaque sortie) : à la ${MAXS+1}<sup>e</sup>, tu es <b>exclu du jeu</b>.</li>
+ <li>Coupe tes notifications et travaille <b>seul, sans cours ni 2<sup>e</sup> appareil</b>.</li>
+ <li>Après chaque réponse, lis la correction : elle t'aide pour la suite !</li></ol></div>
  <label>Ta classe</label><div class="cls">${Q.classes.map(c=>`<button data-c="${c}" class="${me.classe===c?"on":""}">${c}</button>`).join("")}</div>
  <label for="pn">Prénom</label><input id="pn" maxlength="25" autocomplete="off" value="${esc(me.prenom||"")}">
  <label for="nm">Initiale du nom</label><input id="nm" maxlength="3" autocomplete="off" placeholder="ex. B." value="${esc(me.ini||"")}">
@@ -91,8 +104,8 @@ function quiz(){
  if(excl)return exclu(); actif=true;
  const i=ans.length; if(i>=Q.questions.length||left()<=0) return finish();
  const q=Q.questions[i];
- app.innerHTML=`<div class="top"><span>${esc(me.nom)} · ${esc(me.classe)}</span><span class="timer" id="tm"></span></div><div class="prog"><i style="width:${i/Q.questions.length*100}%"></i></div>
- <div class="card"><div class="mut">Question ${i+1} / ${Q.questions.length}</div><h2>${esc(q.q)}</h2>${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}<div id="fb"></div></div>`;
+ app.innerHTML=BRAND+`<div class="top"><span>${esc(me.nom)} · ${esc(me.classe)}</span><span class="timer" id="tm"></span></div><div class="prog"><i style="width:${i/Q.questions.length*100}%"></i></div>
+ <div class="card"><div class="mut">Question ${i+1} / ${Q.questions.length}</div><h2>${esc(q.q)}</h2>${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}<div id="fb"></div></div>${RAPPEL()}`;
  if(!timerId)timerId=setInterval(tick,1000);tick();
  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
   const j=+b.dataset.j, ok=j===q.c; ans.push(ok?1:0); st.set("ans",ans);
@@ -105,7 +118,7 @@ function quiz(){
 function finish(timeout){
  actif=false; clearInterval(timerId); if(!st.get("done")){st.set("done",1);send("fin")}
  const s=ans.filter(a=>a===1).length, n=Q.questions.length;
- app.innerHTML=`<div class="top"><span>${esc(me.nom)} · ${esc(me.classe)}</span><span>Terminé</span></div><div class="card">
+ app.innerHTML=BRAND+`<div class="top"><span>${esc(me.nom)} · ${esc(me.classe)}</span><span>Terminé</span></div><div class="card">
  ${timeout?`<p class="err">⏱ Temps écoulé !</p>`:""}<p class="score">${s} / ${n}</p><p style="text-align:center;font-weight:800">${s>=n*0.8?"Excellent, le chapitre est maîtrisé !":s>=n/2?"Bien ! Relis la fiche du chapitre 5.":"Relis le cours du chapitre 5 et refais le quiz du site."}</p>
  <p class="mut" style="text-align:center">Ton résultat a été envoyé à ton professeur.</p>
  ${Q.questions.map((q,k)=>`<div class="rev">${ans[k]===1?"✅":ans[k]===0?"❌":"⏳"} <b>${esc(q.q)}</b><br><span class="mut">Réponse : ${esc(q.o[q.c])}</span></div>`).join("")}
