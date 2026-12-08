@@ -47,10 +47,10 @@ function send(type){
 let sending=false;
 async function flush(){
  if(sending||!queue.length) return; sending=true;
- const body=queue[queue.length-1];
- try{const r=await fetch("https://ntfy.sh/"+topic,{method:"POST",body});if(r.ok){queue=[]}else throw 0}
- catch(e){setTimeout(()=>{sending=false;flush()},4000);return}
- sending=false;
+ const n=queue.length, body=queue[n-1];
+ try{const r=await fetch("https://ntfy.sh/"+topic,{method:"POST",body,keepalive:true});if(r.ok){queue=queue.slice(n)}else throw 0}
+ catch(e){setTimeout(()=>{sending=false;flush()},3000);return}
+ sending=false; if(queue.length) flush();
 }
 function out(){
  if(!actif||away||excl)return; away=true; sorties++; st.set("sorties",sorties);
