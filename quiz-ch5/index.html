@@ -60,7 +60,7 @@ function back(){
  if(!away)return; away=false;
  if(!actif||excl)return;
  const r=MAXS-sorties, d=document.createElement("div");
- d.className="warn";d.innerHTML=`⚠️ <b>Sortie détectée (${sorties}/${MAXS}).</b> ${r>0?"Encore "+r+" sortie autorisée":"Dernier avertissement"} : à la prochaine, tu seras exclu du quiz.<button onclick="this.parentNode.remove()">J'ai compris</button>`;
+ d.className="warn";d.innerHTML=`⚠️ <b>Sortie détectée (${sorties}/${MAXS}).</b> ${r>0?"Encore "+r+" sortie autorisée. Au-delà, tu seras exclu du quiz.":"Dernier avertissement : à la prochaine sortie, tu seras exclu du quiz."}<button onclick="this.parentNode.remove()">J'ai compris</button>`;
  document.querySelectorAll(".warn").forEach(x=>x.remove());document.body.append(d);
 }
 document.addEventListener("visibilitychange",()=>document.hidden?out():back());
