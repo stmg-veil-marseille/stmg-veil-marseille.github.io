@@ -156,3 +156,15 @@ a.card.gohome{display:grid;grid-template-columns:1fr 1.4fr}a.card.gohome .ph{hei
 .chip.ok{background:var(--okbg);color:var(--ok)}
 .lead2{font-size:19px;color:var(--ink2);max-width:860px}
 .exq .say{padding-top:6px}
+/* ---- ETLV +, métiers, Grand oral ---- */
+.lvl{border-top:6px solid var(--pri)}.lvl.lv0{border-top-color:#8fb3e8}.lvl.lv1{border-top-color:#2b3a8f}.lvl.lv2{border-top-color:#0f7c78}.lvl.lv3{border-top-color:#f2b134}
+.checks2 label{display:block;font-weight:700;font-size:15px;margin:6px 0}.checks2 input{transform:scale(1.2);margin-right:8px}
+table.lx{width:100%;border-collapse:collapse}.lx td{border-bottom:1px solid var(--line);padding:6px 8px;font-size:15px}.lx td:first-child{width:52px}
+.task .lvc{background:var(--navy);color:#fff}.chip.tl2{background:var(--sunbg);color:#7a5600;margin:2px 0}
+.grid2c{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin-top:8px}@media(max-width:600px){.grid2c{grid-template-columns:1fr}}
+.tr-out audio{width:100%;max-width:360px}
+.voie{display:inline-block;margin-top:4px;color:var(--teal);font-weight:700}
+.tens{background:var(--sunbg);border-radius:10px;padding:8px 10px}
+.axes{padding-left:0;list-style:none}.axes li{padding:6px 0 6px 26px;position:relative}.axes li:before{position:absolute;left:0;font-weight:900}
+.axes .ax0:before{content:"✅"}.axes .ax1:before{content:"⚠️"}.axes .ax2:before{content:"🎯"}
+.techs b{color:var(--navy)}

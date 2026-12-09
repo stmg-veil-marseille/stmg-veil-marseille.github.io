@@ -140,11 +140,19 @@ function grandOral(){
   <li><b>Elle est liée à ton enseignement spécifique</b> (GF, RHC, mercatique ou SIG) et à l'étude ou au projet mené dans l'année.</li>
   <li><b>Elle porte sur une organisation réelle</b> que tu peux documenter : idéalement proche de toi, à Marseille ou dans la région.</li>
   <li><b>Elle a un enjeu actuel</b> : numérique, environnement, emploi, territoire… Le jury doit avoir envie d'entendre ta réponse.</li></ol></div>
- <div class="prose"><h3>Avant / après</h3>
-  <div class="ba"><span class="bad">Trop large</span> Le numérique dans les entreprises.<br><span class="good">Mieux</span> Le numérique rend-il le port de Marseille-Fos plus compétitif ?</div>
-  <div class="ba"><span class="bad">Fermée</span> L'OM a-t-il des supporters ?<br><span class="good">Mieux</span> Comment un club de football fidélise-t-il ses supporters à l'ère du numérique ?</div>
-  <div class="ba"><span class="bad">Sans notion</span> L'histoire du savon de Marseille.<br><span class="good">Mieux</span> Le « fabriqué à Marseille » est-il un avantage concurrentiel pour une savonnerie ?</div>
-  <div class="ba"><span class="bad">Hors spécialité</span> Faut-il interdire les voitures en ville ?<br><span class="good">Mieux</span> Comment une collectivité peut-elle conduire un changement qui contraint les habitants et les entreprises ?</div></div></div>
+ <div class="prose"><h3>Avant / après : de la question plate à la vraie problématique</h3>
+  <div class="ba"><span class="bad">Évidente</span> Le numérique aide-t-il le port de Marseille-Fos ?<br><span class="good">Problématique</span> La numérisation du port de Marseille-Fos renforce-t-elle sa compétitivité ou le rend-elle plus vulnérable ?</div>
+  <div class="ba"><span class="bad">Descriptive</span> Comment l'OM fidélise-t-il ses supporters ?<br><span class="good">Problématique</span> Un club de football peut-il être à la fois une entreprise rentable et une institution populaire au service de son territoire ?</div>
+  <div class="ba"><span class="bad">Réponse attendue</span> L'environnement est-il important pour CMA CGM ?<br><span class="good">Problématique</span> Un armateur peut-il investir massivement dans la décarbonation sans perdre sa compétitivité face à des concurrents moins exigeants ?</div>
+  <div class="ba"><span class="bad">Trop large</span> Le télétravail dans les entreprises.<br><span class="good">Problématique</span> Le télétravail améliore-t-il vraiment la performance d'une organisation, ou seulement le bien-être de ses salariés ?</div></div></div>
+ <div class="prose mt"><h3>🎯 6 techniques pour une problématique dont la réponse n'est pas évidente</h3><div class="grid g3 techs">
+  <div><b>1. Opposer deux objectifs</b><p class="small">« … peut-il concilier A et B ? » — rentabilité et mission sociale, croissance et environnement, qualité et prix bas.</p></div>
+  <div><b>2. Montrer un paradoxe</b><p class="small">« … renforce-t-il X ou crée-t-il un nouveau risque ? » — le même outil a des effets opposés.</p></div>
+  <div><b>3. Poser un dilemme de décideur</b><p class="small">« Faut-il… au risque de… ? » — augmenter ses prix au risque de perdre des clients.</p></div>
+  <div><b>4. Interroger les conditions</b><p class="small">« À quelles conditions… ? » — oblige à chercher ce qui fait réussir ou échouer une décision.</p></div>
+  <div><b>5. Questionner une idée reçue</b><p class="small">« … est-il vraiment… ? » — la gratuité des transports, l'IA qui supprime les emplois.</p></div>
+  <div><b>6. Croiser les parties prenantes</b><p class="small">« … au bénéfice de qui ? » — salariés, clients, habitants, actionnaires n'ont pas les mêmes intérêts.</p></div></div>
+  <p class="small mut">Le test : si tu peux répondre en une phrase sans hésiter, ce n'est pas encore une problématique. Une bonne problématique te pousse à dire « oui, mais… » ou « cela dépend de… ».</p></div>
  <div class="prose mt"><h3>🛠️ Mon atelier de question</h3><p class="small mut">Remplis les cases : ta question se construit automatiquement. Tes réponses sont enregistrées sur ton appareil.</p>
   <div class="grid g3"><div><label class="jl">Organisation choisie</label><input class="gi" id="ga-org" placeholder="ex. la RTM"></div><div><label class="jl">Notion du programme</label><input class="gi" id="ga-not" placeholder="ex. la performance"></div><div><label class="jl">Enjeu ou débat</label><input class="gi" id="ga-enj" placeholder="ex. service public et rentabilité"></div></div>
   <div class="note" id="ga-out" style="margin-bottom:0"></div>
@@ -169,18 +177,21 @@ function grandOral(){
  <div class="prose tw"><table class="gt"><thead><tr><th>Critère</th><th>Ce que le jury attend</th><th>À éviter</th></tr></thead><tbody>${A.GO_GRID.map(g=>`<tr><td><b>${g[0]}</b></td><td>${g[1]}</td><td>${g[2]}</td></tr>`).join("")}</tbody></table>
  <p class="small mut">D'après la grille indicative officielle : le jury apprécie un niveau global de maîtrise sur ces cinq critères et attribue une note unique sur 20.</p></div>
 
- <h2 id="g-idees" class="mt">💡 Des pistes de questions ancrées dans la région marseillaise</h2>
- <p>Ces pistes sont des points de départ : à toi de les adapter avec tes professeurs, de chercher des informations récentes et de vérifier chaque chiffre que tu cites.</p>
- <div class="row" id="g-filter"><button class="btn sm pri" data-f="ALL">Toutes</button><button class="btn sm light" data-f="GF">Gestion et finance</button><button class="btn sm light" data-f="RHC">RH et communication</button><button class="btn sm light" data-f="MER">Mercatique</button><button class="btn sm light" data-f="SIG">Systèmes d'information</button></div>
- <div class="grid g2 mt" id="g-ideas">${A.GO_IDEAS.map((x,i)=>`<div class="card pad idea" data-es="${x.es.join(" ")}"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><span class="dimico" style="font-size:26px">${x.ico}</span> <b>${esc(x.org)}</b><div class="small mut">${esc(x.type)}</div></div><div class="chips">${x.es.map(e=>`<span class="chip">${{GF:"GF",RHC:"RHC",MER:"Mercatique",SIG:"SIG",COM:"Tronc commun"}[e]}</span>`).join("")}</div></div>
+ <h2 id="g-idees" class="mt">💡 ${A.GO_IDEAS.length} pistes de problématiques ancrées dans la région marseillaise</h2>
+ <p>Chaque piste repose sur une <b>tension réelle</b> : la réponse n'est pas évidente, c'est ce qui rend ton oral intéressant. Ce sont des points de départ : adapte-les avec tes professeurs, cherche des informations récentes et vérifie chaque chiffre que tu cites.</p>
+ <div class="row" id="g-filter"><b class="small" style="align-self:center">Enseignement :</b><button class="btn sm pri" data-f="ALL">Tous</button><button class="btn sm light" data-f="GF">Gestion et finance</button><button class="btn sm light" data-f="RHC">RH et communication</button><button class="btn sm light" data-f="MER">Mercatique</button><button class="btn sm light" data-f="SIG">Systèmes d'information</button></div>
+ <div class="row mt" id="g-filter2"><b class="small" style="align-self:center">Organisation :</b><button class="btn sm pri" data-t="ALL">Toutes</button><button class="btn sm light" data-t="E">Entreprises</button><button class="btn sm light" data-t="P">Organisations publiques</button><button class="btn sm light" data-t="S">Associations et ESS</button></div>
+ <div class="grid g2 mt" id="g-ideas">${A.GO_IDEAS.map((x,i)=>`<div class="card pad idea" data-es="${x.es.join(" ")}" data-ty="${x.ty||""}"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><span class="dimico" style="font-size:26px">${x.ico}</span> <b>${esc(x.org)}</b><div class="small mut">${{E:"Entreprise",P:"Organisation publique",S:"Association / ESS"}[x.ty]||esc(x.type||"")}</div></div><div class="chips">${x.es.map(e=>`<span class="chip">${{GF:"GF",RHC:"RHC",MER:"Mercatique",SIG:"SIG",COM:"Tronc commun"}[e]}</span>`).join("")}</div></div>
   <h3 style="font-size:18px;margin-top:10px">« ${esc(x.q)} »</h3>
+  ${x.tension?`<p class="small tens">⚖️ <b>La tension :</b> ${esc(x.tension)}</p>`:""}
   <p class="small"><b>Notions mobilisables :</b> ${esc(x.notions)}</p>
   <button class="btn sm light" data-rev="gi${i}">Voir les pistes d'argumentation</button>
-  <div class="ans" id="gi${i}"><div class="lab">Deux axes possibles</div><ol class="small">${x.axes.map(a=>`<li>${esc(a)}</li>`).join("")}</ol><p class="small"><b>Où chercher :</b> ${esc(x.sources)}</p></div></div>`).join("")}</div>
+  <div class="ans" id="gi${i}"><div class="lab">Pistes (à approfondir et à sourcer)</div><ul class="small axes">${x.axes.map((a,k)=>`<li class="ax${k}">${esc(a)}</li>`).join("")}</ul><p class="small"><b>Où chercher :</b> ${esc(x.sources)}</p></div></div>`).join("")}</div>
+ <p class="small mut" id="g-count"></p>
 
  <h2 id="g-exemple" class="mt">📝 Un exemple complet</h2>
  <div class="prose"><span class="chip">Enseignement spécifique : ${esc(E.es)}</span><h3 style="margin-top:12px">« ${esc(E.q)} »</h3>
-  <h4>Introduction (environ 1 min 30)</h4><p><i>${esc(E.intro)}</i></p><p class="small">Annonce du plan : « Je montrerai d'abord que le numérique est un levier de compétitivité, puis qu'il ne l'est qu'à certaines conditions. »</p>
+  <h4>Introduction (environ 1 min 30)</h4><p><i>${esc(E.intro)}</i></p><p class="small">Annonce du plan : « Je montrerai d'abord que le numérique est un levier de compétitivité, puis qu'il crée de nouvelles vulnérabilités. »</p>
   ${E.plan.map(p=>`<h4>${esc(p[0])}</h4><ul>${p[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`).join("")}
   <h4>Conclusion</h4><p><i>${esc(E.conclu)}</i></p>
   <h4>Questions probables du jury</h4><ul class="small">${E.jury.map(q=>`<li>${esc(q)}</li>`).join("")}</ul>
@@ -215,7 +226,11 @@ function goInit(){
  // tirage de questions du jury
  $("#g-rand").onclick=()=>{const q=A.GO_JURY[Math.floor(Math.random()*A.GO_JURY.length)];const d=$("#g-randq");d.style.display="block";d.textContent="🎤 "+q};
  // filtres
- document.querySelectorAll("#g-filter [data-f]").forEach(b=>b.onclick=()=>{const f=b.dataset.f;document.querySelectorAll("#g-filter [data-f]").forEach(x=>x.className="btn sm "+(x===b?"pri":"light"));document.querySelectorAll("#g-ideas .idea").forEach(c=>{c.style.display=(f==="ALL"||c.dataset.es.split(" ").includes(f))?"":"none"})});
+ let fES="ALL",fTY="ALL";
+ const applyF=()=>{let n=0;document.querySelectorAll("#g-ideas .idea").forEach(c=>{const ok=(fES==="ALL"||c.dataset.es.split(" ").includes(fES))&&(fTY==="ALL"||c.dataset.ty===fTY);c.style.display=ok?"":"none";if(ok)n++});const gc=$("#g-count");if(gc)gc.textContent=n+" piste"+(n>1?"s":"")+" affichée"+(n>1?"s":"")};
+ document.querySelectorAll("#g-filter [data-f]").forEach(b=>b.onclick=()=>{fES=b.dataset.f;document.querySelectorAll("#g-filter [data-f]").forEach(x=>x.className="btn sm "+(x===b?"pri":"light"));applyF()});
+ document.querySelectorAll("#g-filter2 [data-t]").forEach(b=>b.onclick=()=>{fTY=b.dataset.t;document.querySelectorAll("#g-filter2 [data-t]").forEach(x=>x.className="btn sm "+(x===b?"pri":"light"));applyF()});
+ applyF();
  // atelier de question
  const sv=store.get("go_atelier",{});
  const ids=["org","not","enj"]; ids.forEach(k=>{const e=$("#ga-"+k);e.value=sv[k]||"";e.oninput=()=>{const s=store.get("go_atelier",{});s[k]=e.value;store.set("go_atelier",s);gen()}});

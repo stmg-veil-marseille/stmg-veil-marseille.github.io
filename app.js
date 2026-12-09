@@ -32,7 +32,7 @@ function home(){
  ${[["#/sujets","Sujets 2026 corrigés","Traite chaque question, puis découvre la méthode et le corrigé pas à pas.","1586528116311-ad8dd3c8310d"],["#/methode","Méthode du bac","Verbes de consigne, gestion du temps, synthèse : les clés pour maximiser tes points.","1434030216411-0b793f4b4173"],["#/formules","Formules de gestion","Tous les calculs à connaître, avec exemples et calculatrices interactives.","1554224155-6726b3ff858f"],["#/quiz","Quiz","Un quiz par chapitre et des quiz de révision sur tout le programme.","1513258496099-48168024aec0"]].map(([h,t,p,i])=>`<a class="card" href="${h}"><div class="ph" style="background-image:url('${IMG(i,600,300)}')"></div><div class="bd"><h3>${t}</h3><p>${p}</p></div></a>`).join("")}
  </div></div></section>
  <section class="blk" style="padding-bottom:0"><div class="wrap"><div class="eyebrow">Parcoursup 2027</div><h2>Le calendrier en un coup d'œil</h2>${window.PAGES_AV.psStrip()}<div class="row mt"><a class="btn pri" href="#/parcoursup">Le tutoriel Parcoursup complet</a><a class="btn light" href="https://www.parcoursup.gouv.fr/calendrier" target="_blank" rel="noopener">Calendrier officiel ↗</a></div></div></section>
- <section class="blk" style="padding-bottom:0"><div class="wrap"><a class="card gohome" href="#/grand-oral"><div class="ph" style="background-image:url('${IMG("1557804506-669a67965ba0",900,500)}')"></div><div class="bd"><div class="eyebrow">Nouveau · Terminale</div><h2 style="margin:.1em 0 .3em">🎤 Le Grand oral en STMG</h2><p>Les règles du jeu 2027 (coefficient 12), la méthode minute par minute, un chrono d'entraînement, des questions de jury à tirer au sort et 14 pistes de questions de management, sciences de gestion et numérique ancrées dans des organisations de la région marseillaise.</p><span class="btn gold mt">Préparer mon Grand oral →</span></div></a></div></section>
+ <section class="blk" style="padding-bottom:0"><div class="wrap"><a class="card gohome" href="#/grand-oral"><div class="ph" style="background-image:url('${IMG("1557804506-669a67965ba0",900,500)}')"></div><div class="bd"><div class="eyebrow">Nouveau · Terminale</div><h2 style="margin:.1em 0 .3em">🎤 Le Grand oral en STMG</h2><p>Les règles du jeu 2027 (coefficient 12), la méthode minute par minute, un chrono d'entraînement, des questions de jury à tirer au sort et 44 pistes de problématiques de management, sciences de gestion et numérique ancrées dans des organisations de la région marseillaise.</p><span class="btn gold mt">Préparer mon Grand oral →</span></div></a></div></section>
  <section class="blk"><div class="wrap"><div class="grid g2" style="align-items:center"><div><div class="eyebrow">Et après le bac ?</div><h2>BUT, BTS, prépa ECT, licences… toutes les voies</h2><p>Les BUT GEA, TC, MLT, GACO de l'IUT d'Aix-Marseille et de Toulon, la prépa ECT du lycée Jean Perrin, une quinzaine de BTS, des parcours types et ${(window.ORIENT?.metiers||[]).length} fiches métiers avec niveau d'études, compétences, salaires et perspectives.</p><div class="row"><a class="btn pri" href="#/orientation">Explorer l'orientation</a><a class="btn gold" href="#/boussole">🧭 Ma boussole d'orientation</a><a class="btn light" href="#/parcoursup">Tutoriel Parcoursup</a></div></div>
  <div class="card"><div class="ph" style="height:300px;background-image:url('${IMG("1523240795612-9a054b0db644",900,600)}')"></div></div></div></div></section>`;
 }
@@ -173,7 +173,9 @@ function orientation(){
 function metiers(){
  const O=window.ORIENT;
  return hero("Fiches métiers","Niveau d'études, compétences, salaires indicatifs et perspectives : des métiers accessibles après un bac STMG, y compris les nouveaux débouchés.","1552664730-d307ca884978",`<a href="#/">Accueil</a> › <a href="#/orientation">Orientation</a> › Métiers`)+
- `<section class="blk"><div class="wrap"><div class="note"><b>Salaires</b>Fourchettes indicatives en euros bruts mensuels, qui varient selon la région, l'entreprise et l'expérience. Sources pour approfondir : Onisep, APEC, France Travail.</div><div class="grid g3 mt">${O.metiers.map(m=>`<div class="card met"><div class="ph" style="background-image:url('${IMG(m.img,600,300)}')"></div><div class="bd"><h3>${m.nom}</h3><dl><dt>🎓 Niveau d'études</dt><dd>${m.niveau}</dd><dt>🛠️ Compétences</dt><dd>${m.comp}</dd><dt>💶 Salaire</dt><dd>${m.sal}</dd><dt>🚀 Perspectives</dt><dd>${m.avenir}</dd></dl></div></div>`).join("")}</div></div></section>`;
+ `<section class="blk"><div class="wrap"><div class="note"><b>Salaires</b>Fourchettes indicatives, en euros bruts (mensuels ou annuels selon la fiche), qui varient selon la région (souvent 10 à 15 % de moins qu'en Île-de-France), l'entreprise et l'expérience. Pour la fonction publique, montants nets primes comprises. Sources pour approfondir : Onisep, Apec, France Travail, sites des concours.</div>
+ <div class="row" id="met-f"><button class="btn sm pri" data-c="ALL">Tous les métiers (${O.metiers.length})</button><button class="btn sm light" data-c="court">Bac +2 à bac +3</button><button class="btn sm light" data-c="sup">Ambitieux : bac +3 à bac +5 et plus</button><button class="btn sm light" data-c="public">Fonction publique (concours)</button></div>
+ <div class="grid g3 mt">${O.metiers.map(m=>`<div class="card met" data-cat="${m.cat||"court"}"><div class="ph" style="background-image:url('${IMG(m.img,600,300)}')"></div><div class="bd"><h3>${m.nom}</h3><dl><dt>🎓 Niveau d'études</dt><dd>${m.niveau}</dd><dt>🛠️ Compétences</dt><dd>${m.comp}</dd><dt>💶 Salaire</dt><dd>${m.sal}</dd><dt>🚀 Perspectives</dt><dd>${m.avenir}</dd></dl></div></div>`).join("")}</div></div></section>`;
 }
 // ---------- router ----------
 function route(){
@@ -190,11 +192,11 @@ function route(){
   case "formules":html=formules();break;
   case "progression":html=progression();break;
   case "orientation":html=orientation();break;
-  case "metiers":html=metiers();break;
+  case "metiers":html=metiers();setTimeout(()=>document.querySelectorAll("#met-f [data-c]").forEach(b=>b.onclick=()=>{const c=b.dataset.c;document.querySelectorAll("#met-f [data-c]").forEach(x=>x.className="btn sm "+(x===b?"pri":"light"));document.querySelectorAll(".card.met").forEach(e=>e.style.display=(c==="ALL"||e.dataset.cat===c)?"":"none")}),0);break;
   case "boussole":html=window.PAGES_AV.boussole();break;
   case "parcoursup":html=window.PAGES_AV.parcoursup();break;
   case "grand-oral":html=window.PAGES_AV.grandOral();break;
-  case "etlv":html=p[1]?window.PAGES_ETLV.theme(p[1]):window.PAGES_ETLV.etlv();break;
+  case "etlv":{const X=window.PAGES_ETLV;html=!p[1]?X.etlv():p[1]==="lexique"?X.lexique():p[1]==="outils"?X.outils():p[1]==="entrainement"?X.entrainement():p[1]==="debats"?X.debats():X.theme(p[1]);break;}
   default:html=home();
  }
  return html;

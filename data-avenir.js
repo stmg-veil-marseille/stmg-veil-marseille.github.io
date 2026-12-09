@@ -264,12 +264,12 @@ const GO_IDEAS = [
   sources:"Enquêtes de l'INSEE et de la Dares, témoignages de salariés, accords d'entreprise."}
 ];
 const GO_EXAMPLE = {
- q:"Le numérique rend-il le port de Marseille-Fos plus compétitif ?",
+ q:"La numérisation du port de Marseille-Fos renforce-t-elle sa compétitivité ou le rend-elle plus vulnérable ?",
  es:"Systèmes d'information de gestion",
  intro:"« Imaginez un conteneur qui arrive de Shanghai : avant même qu'il touche le quai, la douane, le transporteur et l'entrepôt savent déjà ce qu'il contient et où il va. » Le port de Marseille-Fos est le premier port de France. J'ai choisi cette question parce que je suis en SIG et que je souhaite poursuivre en BUT MLT : la logistique et les données sont au cœur de mon projet. Être « compétitif », c'est attirer plus de marchandises que les ports concurrents (Gênes, Barcelone, Anvers) grâce à des délais, des coûts et une fiabilité meilleurs.",
  plan:[["I. Le numérique est un levier de compétitivité",["A. Il accélère les flux : les formalités sont dématérialisées et les informations partagées entre tous les acteurs du port (notion : système d'information inter-organisationnel).","B. Il rend les décisions plus rapides et plus fiables : suivi en temps réel, données sur les escales, prévision de l'activité (notion : donnée → information → décision)."]],
-  ["II. … à certaines conditions",["A. La sécurité du système d'information est vitale : une cyberattaque peut bloquer tout un port (exemples de ports et d'armateurs attaqués dans le monde).","B. Le numérique ne suffit pas : la compétitivité dépend aussi des infrastructures (rail, fleuve), du climat social et des compétences des salariés à former."]]],
- conclu:"Le numérique rend le port plus compétitif, à condition d'être sécurisé et accompagné d'investissements humains et matériels. C'est ce qui m'attire dans les métiers de la logistique : ils mêlent terrain et données. Ouverture : demain, l'intelligence artificielle pourra-t-elle piloter seule les escales ?",
+  ["II. … mais il crée de nouvelles vulnérabilités",["A. La sécurité du système d'information est vitale : une cyberattaque peut bloquer tout un port (exemples de ports et d'armateurs attaqués dans le monde).","B. Le numérique ne suffit pas : la compétitivité dépend aussi des infrastructures (rail, fleuve), du climat social et des compétences des salariés à former."]]],
+ conclu:"Le numérique rend le port plus compétitif, mais aussi plus vulnérable : sa compétitivité dépend désormais de la sécurité de son système d'information et accompagné d'investissements humains et matériels. C'est ce qui m'attire dans les métiers de la logistique : ils mêlent terrain et données. Ouverture : demain, l'intelligence artificielle pourra-t-elle piloter seule les escales ?",
  jury:["Qu'est-ce qu'un système d'information inter-organisationnel ? Donnez un exemple.","Pourquoi un port peut-il être une cible pour les pirates informatiques ?","Que pensent les dockers de cette numérisation ?","Comment mesureriez-vous la compétitivité d'un port ? Avec quel indicateur ?"]
 };
 const GO_PLANNING = [

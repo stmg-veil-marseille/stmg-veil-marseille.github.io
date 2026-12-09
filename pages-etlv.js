@@ -110,7 +110,11 @@ function bind(){
   document.querySelectorAll("[data-word]").forEach(b=>b.onclick=()=>play(b.dataset.word));
   document.querySelectorAll("[data-flip]").forEach(b=>b.onclick=()=>b.classList.toggle("on"));
   updateProgress();
+  const sv=store.get("etlv_self",{});
+  document.querySelectorAll("[data-self]").forEach(c=>{c.checked=!!sv[c.dataset.self];c.onchange=()=>{const v=store.get("etlv_self",{});v[c.dataset.self]=c.checked;store.set("etlv_self",v);selfRes()}});
+  selfRes();
 }
+function selfRes(){const el=document.getElementById("self-res");if(!el)return;const n=document.querySelectorAll("[data-self]:checked").length,t=document.querySelectorAll("[data-self]").length;el.textContent=`${n}/${t} : `+(n>=9?"tu as le profil d'un niveau B2 à l'oral 🎉":n>=6?"tu es en bonne voie vers le B2, continue avec la salle d'entraînement":"commence par le lexique et la boîte à outils, puis les tâches B1");}
 
 // ---------- pages ----------
 const MIC_NOTE = `<div class="note teal"><b>🎧 Comment ça marche ?</b>1. Écoute la phrase (en vitesse normale ou lentement). 2. Appuie sur « À toi de répéter » et dis-la à voix haute. 3. Le site compare ce que tu as dit à la phrase modèle : les mots bien prononcés s'affichent en vert, ceux à retravailler en rouge. Vise au moins 80 %.<br><span class="small">Fonctionne avec Chrome (Android, ordinateur) et Safari (iPhone) ; autorise l'accès au micro. La reconnaissance vocale est faite par ton navigateur : ce site n'enregistre pas ta voix. La machine peut se tromper (bruit, accent) : ton professeur reste le meilleur juge ! Les voix des modèles sont des voix de synthèse.</span></div>`;
@@ -125,6 +129,15 @@ function etlv(){
     <li>Il s'appuie sur le programme de <b>management</b> en 1re et de <b>management, sciences de gestion et numérique</b> en terminale : tu parles en anglais de ce que tu étudies en cours de gestion.</li>
     <li>Objectif : le <b>niveau B2</b> en fin de terminale. L'ETLV compte dans l'évaluation de ta langue vivante, à l'oral : ton professeur t'en précisera les modalités.</li></ul></div>
   ${MIC_NOTE}</div>
+  <h2 class="mt">🎯 Ton parcours vers le niveau B2</h2>
+  <div class="grid g4">${E.levels.map((l,i)=>`<div class="card pad lvl lv${i}"><span class="chip">${l[0]}</span><h3 style="font-size:18px;margin:.4em 0 .2em">${esc(l[1])}</h3><p class="small">${esc(l[2])}</p><ul class="small">${l[3].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>
+  <h2 class="mt">🧰 Les outils pour progresser</h2>
+  <div class="grid g4">
+   <a class="card pad etc" href="#/etlv/lexique"><div class="dimico">📖</div><h3 style="font-size:18px">Lexique d'économie-gestion</h3><p class="small">${E.glossary.reduce((a,g)=>a+g.items.length,0)} mots à écouter, classés par domaine, avec un mode quiz.</p></a>
+   <a class="card pad etc" href="#/etlv/outils"><div class="dimico">🔧</div><h3 style="font-size:18px">Boîte à outils B2</h3><p class="small">Les structures qui font passer au B2 : contraste, cause, hypothèse, nuance. À écouter et à répéter.</p></a>
+   <a class="card pad etc" href="#/etlv/entrainement"><div class="dimico">🏋️</div><h3 style="font-size:18px">Salle d'entraînement</h3><p class="small">${E.tasks.length} tâches orales de l'A2 au B2, avec chrono, enregistrement de ta voix et grille B2.</p></a>
+   <a class="card pad etc" href="#/etlv/debats"><div class="dimico">⚔️</div><h3 style="font-size:18px">Sujets de débat</h3><p class="small">${E.debates.length} sujets tirés au sort, liés au programme et à Marseille, avec 1 minute de préparation.</p></a>
+  </div>
   <h2 id="e-themes" class="mt">📚 Les thèmes</h2>
   <div class="grid g3">${E.themes.map(t=>`<a class="card pad etc" href="#/etlv/${t.id}"><div class="dimico">${t.ico}</div><h3 style="font-size:19px;margin:.3em 0 .1em">${esc(t.t)}</h3><div class="small mut">${esc(t.fr)}</div><p class="small">${esc(t.intro)}</p><div class="chips"><span class="chip">${esc(t.prog)}</span><span class="chip ok" data-prog="${t.id}"></span></div></a>`).join("")}</div>
   <h2 class="mt">🗣️ Les phrases clés pour présenter et débattre</h2>
@@ -134,6 +147,8 @@ function etlv(){
   <div class="grid g2">${E.exam.map(x=>`<div class="prose exq"><div class="row" style="align-items:center"><button class="btn sm light" data-play="${x[2]}">🔊</button><b style="font-size:17px">${esc(x[0])}</b></div>${sayBlock(x[1],x[3],"")}</div>`).join("")}</div>
   <div class="grid g2 mt"><div class="note sun" style="margin:0"><b>Réussir l'oral d'ETLV</b>Prépare une présentation de 2 à 3 minutes sur une organisation étudiée en classe (de préférence de la région). Utilise les phrases de signposting, du vocabulaire précis de gestion et donne ton opinion. Ne récite pas : parle avec tes notes.</div>
   <div class="note" style="margin:0"><b>S'entraîner tous les jours, 5 minutes</b>Une phrase le matin, une phrase le soir. Écoute des podcasts courts en anglais, regarde tes séries en version originale avec sous-titres anglais, et lis l'actualité des entreprises en anglais.</div></div>
+  <h2 class="mt">✅ Suis-je prêt(e) pour le B2 ? (auto-évaluation)</h2>
+  <div class="prose checks2">${E.self.map((x,i)=>`<label><input type="checkbox" data-self="${i}"> ${esc(x)}</label>`).join("")}<p class="small mut" id="self-res"></p></div>
   </div></section>`;
 }
 
@@ -155,5 +170,104 @@ function theme(id){
   </div></section>`;
 }
 
-window.PAGES_ETLV = { etlv, theme };
+
+// ---------- Lexique ----------
+function lexique(){
+  setTimeout(()=>{bind();lexInit()},0);
+  return hero("📖 Business vocabulary","Le lexique d'économie-gestion en anglais : écoute chaque mot, puis teste-toi avec le mode quiz.","1554224154-26032ffc0d07",`<a href="#/">Accueil</a> › <a href="#/etlv">ETLV</a> › Lexique`)+
+  `<section class="blk"><div class="wrap">
+  <div class="row"><input class="gi" id="lx-q" placeholder="🔎 Chercher un mot (anglais ou français)…" style="max-width:420px"><button class="btn sm gold" id="lx-quiz">🎲 Mode quiz (10 mots)</button></div>
+  <div class="row mt" id="lx-dom"><button class="btn sm pri" data-d="ALL">Tous les domaines</button>${E.glossary.map((g,i)=>`<button class="btn sm light" data-d="${i}">${esc(g.t.split(" – ")[0])}</button>`).join("")}</div>
+  <div id="lx-zone" class="mt"></div>
+  ${E.glossary.map((g,i)=>`<div class="lxg" data-g="${i}"><h2 class="mt">${esc(g.t)}</h2><div class="prose tw"><table class="lx"><tbody>${g.items.map(x=>`<tr data-s="${esc((x[0]+" "+x[1]).toLowerCase())}"><td><button class="btn sm light" data-word="${x[2]}" title="Écouter">🔊</button></td><td><b>${esc(x[0])}</b></td><td>${esc(x[1])}</td></tr>`).join("")}</tbody></table></div></div>`).join("")}
+  </div></section>`;
+}
+function lexInit(){
+  const q=document.getElementById("lx-q"); if(!q) return;
+  let dom="ALL";
+  const apply=()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll(".lxg").forEach(g=>{const okD=dom==="ALL"||g.dataset.g===dom;let n=0;g.querySelectorAll("tr").forEach(r=>{const ok=!v||r.dataset.s.includes(v);r.style.display=ok?"":"none";if(ok)n++});g.style.display=okD&&n?"":"none"})};
+  q.oninput=apply;
+  document.querySelectorAll("#lx-dom [data-d]").forEach(b=>b.onclick=()=>{dom=b.dataset.d;document.querySelectorAll("#lx-dom [data-d]").forEach(x=>x.className="btn sm "+(x===b?"pri":"light"));apply()});
+  document.getElementById("lx-quiz").onclick=()=>{
+    const pool=E.glossary.filter((g,i)=>dom==="ALL"||String(i)===dom).flatMap(g=>g.items);
+    const items=[...pool].sort(()=>Math.random()-.5).slice(0,10); let k=0,score=0; const z=document.getElementById("lx-zone");
+    const show=()=>{ if(k>=items.length){z.innerHTML=`<div class="note teal"><b>Quiz terminé : ${score}/${items.length}</b>${score>=8?"Excellent ! Ton vocabulaire est solide.":score>=5?"Bien ! Révise les mots ratés et recommence.":"Continue à t'entraîner : écoute les mots du domaine puis relance le quiz."}</div>`;return}
+      const it=items[k], dir=Math.random()<.5;
+      z.innerHTML=`<div class="prose quizlx"><div class="row" style="justify-content:space-between"><b>Mot ${k+1}/${items.length}</b><span class="mut">Score : ${score}</span></div>
+       <p class="small mut">${dir?"Comment dit-on en anglais ?":"Que signifie ce mot en français ?"}</p><div class="say-t">${esc(dir?it[1]:it[0])}</div>
+       <div class="row"><button class="btn sm pri" id="lq-show">Voir la réponse</button>${dir?"":`<button class="btn sm light" data-word="${it[2]}">🔊 Écouter</button>`}</div><div id="lq-ans"></div></div>`;
+      z.querySelectorAll("[data-word]").forEach(b=>b.onclick=()=>play(b.dataset.word));
+      document.getElementById("lq-show").onclick=()=>{play(it[2]);document.getElementById("lq-ans").innerHTML=`<div class="fbk mid"><div><b>${esc(it[0])}</b> = ${esc(it[1])}<div class="row mt0"><button class="btn sm pri" id="lq-ok">✔ Je savais</button><button class="btn sm light" id="lq-ko">✘ Je ne savais pas</button></div></div></div>`;
+        document.getElementById("lq-ok").onclick=()=>{score++;k++;show()};document.getElementById("lq-ko").onclick=()=>{k++;show()}};
+    };
+    show(); z.scrollIntoView({behavior:"smooth",block:"center"});
+  };
+}
+
+// ---------- Boîte à outils B2 ----------
+function outils(){
+  setTimeout(bind,0);
+  return hero("🔧 Boîte à outils B2","Les structures qui font la différence entre le B1 et le B2. Écoute chaque exemple, répète-le, puis réutilise la structure dans tes propres phrases.","1434030216411-0b793f4b4173",`<a href="#/">Accueil</a> › <a href="#/etlv">ETLV</a> › Boîte à outils B2`)+
+  `<section class="blk"><div class="wrap">${MIC_NOTE}
+  <div class="grid g2">${E.toolbox.map(g=>`<div class="prose"><h3>${esc(g.t)}</h3>${g.items.map(x=>sayBlock(x[1],x[2],`<div class="small"><span class="chip">${esc(x[0])}</span></div>`)).join("")}</div>`).join("")}</div>
+  <div class="note sun mt"><b>Défi B2</b>Choisis une organisation étudiée en cours. Écris 6 phrases sur elle, une par catégorie (contraste, cause, hypothèse, nuance, interaction, données), puis dis-les à voix haute sans les lire.</div>
+  </div></section>`;
+}
+
+// ---------- Salle d'entraînement ----------
+const B2GRID=["J'ai tenu le temps sans m'arrêter longtemps","Mon propos était organisé (introduction, étapes, conclusion)","J'ai utilisé du vocabulaire précis de gestion","J'ai utilisé des connecteurs variés","J'ai donné des exemples précis","J'ai nuancé ou fait une hypothèse"];
+function entrainement(){
+  setTimeout(()=>{bind();trInit()},0);
+  return hero("🏋️ Salle d'entraînement à l'oral","Des tâches de production orale de l'A2 au B2 : lis la situation, prépare-toi une minute, lance le chrono, enregistre-toi, réécoute-toi et évalue-toi.","1552664730-d307ca884978",`<a href="#/">Accueil</a> › <a href="#/etlv">ETLV</a> › Entraînement`)+
+  `<section class="blk"><div class="wrap">
+  <div class="note teal"><b>La méthode</b>1. Lis la situation et les consignes. 2. Prépare-toi 1 minute (quelques mots-clés seulement). 3. Lance l'enregistrement et parle pendant le temps indiqué. 4. Réécoute-toi et coche la grille. 5. Recommence en visant une case de plus. <span class="small">L'enregistrement reste sur ton téléphone : rien n'est envoyé.</span></div>
+  <div class="row" id="tr-f"><button class="btn sm pri" data-l="ALL">Tous les niveaux</button>${["A2","B1","B1+","B2"].map(l=>`<button class="btn sm light" data-l="${l}">${l}</button>`).join("")}</div>
+  <div class="grid g2 mt">${E.tasks.map((t,i)=>`<div class="card pad task" data-lv="${t.lv}">
+    <div class="row" style="justify-content:space-between"><span class="chip lvc">${t.lv}</span><span class="chip">${esc(t.type)} · ${Math.round(t.time/60*10)/10} min</span></div>
+    <h3 style="font-size:19px;margin:.5em 0 .2em">${esc(t.t)}</h3><p class="small"><b>Situation :</b> ${esc(t.sit)}</p>
+    <ol class="small">${t.do.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+    <div class="small"><b>Language toolbox :</b> ${t.tool.map(x=>`<span class="chip tl2">${esc(x)}</span>`).join(" ")}</div>
+    <div class="row mt"><button class="btn sm gold" data-tr="${i}">🎙️ M'enregistrer (${t.time} s)</button>${t.audio?`<button class="btn sm light" data-play="${t.audio}">🔊 Écouter une réponse modèle</button><button class="btn sm light" data-rev="tmx${i}">📄 Lire la réponse modèle</button>`:""}</div>
+    ${t.model?`<div class="ans" id="tmx${i}"><div class="lab">Model answer (${t.lv})</div><p class="small">${esc(t.model)}</p></div>`:""}
+    <div class="tr-out" id="tro${i}"></div></div>`).join("")}</div>
+  </div></section>`;
+}
+let trRec=null;
+function trInit(){
+  document.querySelectorAll("#tr-f [data-l]").forEach(b=>b.onclick=()=>{const l=b.dataset.l;document.querySelectorAll("#tr-f [data-l]").forEach(x=>x.className="btn sm "+(x===b?"pri":"light"));document.querySelectorAll(".task").forEach(c=>c.style.display=(l==="ALL"||c.dataset.lv===l)?"":"none")});
+  document.querySelectorAll("[data-rev]").forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.rev);if(el)el.classList.toggle("show")});
+  document.querySelectorAll("[data-tr]").forEach(b=>b.onclick=async()=>{
+    const i=+b.dataset.tr,t=E.tasks[i],out=document.getElementById("tro"+i);
+    if(trRec&&trRec.state!=="inactive"){trRec.stop();return}
+    if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){out.innerHTML=`<div class="fbk ko"><b>Ton navigateur ne permet pas l'enregistrement. Utilise le chrono et parle à voix haute.</b></div>`;return}
+    let stream; try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){out.innerHTML=`<div class="fbk ko"><b>Autorise l'accès au micro pour t'enregistrer.</b></div>`;return}
+    const mr=new MediaRecorder(stream),chunks=[];trRec=mr;let left=t.time;
+    mr.ondataavailable=e=>chunks.push(e.data);
+    const tm=setInterval(()=>{left--;b.textContent=`⏹ Arrêter (${left} s)`;if(left<=0&&mr.state!=="inactive")mr.stop()},1000);
+    mr.onstop=()=>{clearInterval(tm);stream.getTracks().forEach(x=>x.stop());const url=URL.createObjectURL(new Blob(chunks));b.textContent=`🎙️ Recommencer (${t.time} s)`;
+      out.innerHTML=`<div class="fbk mid"><div style="width:100%"><b>Réécoute-toi et coche ce que tu as réussi :</b><div class="row mt0"><audio controls src="${url}"></audio></div><div class="grid2c">${B2GRID.map((g,k)=>`<label class="small"><input type="checkbox" data-g="${k}"> ${g}</label>`).join("")}</div><div class="small mut" data-gres></div></div></div>`;
+      out.querySelectorAll("[data-g]").forEach(c=>c.onchange=()=>{const n=out.querySelectorAll("[data-g]:checked").length;out.querySelector("[data-gres]").textContent=n>=5?"🌟 Niveau B2 en vue ! Essaie une tâche plus difficile.":n>=3?"👍 Bon niveau B1. Ajoute des connecteurs et une hypothèse pour viser le B2.":"🔁 Recommence en suivant la language toolbox."})};
+    mr.start();b.textContent=`⏹ Arrêter (${left} s)`;out.innerHTML=`<div class="fbk wait">🔴 Enregistrement en cours… parle !</div>`;
+  });
+}
+
+// ---------- Débats ----------
+function debats(){
+  setTimeout(()=>{bind();dbInit()},0);
+  return hero("⚔️ Debate club","Des sujets de débat liés à ton programme de management et à Marseille. Tire un sujet au sort, prépare-toi une minute, puis défends ton point de vue.","1556761175-b413da4baf72",`<a href="#/">Accueil</a> › <a href="#/etlv">ETLV</a> › Débats`)+
+  `<section class="blk"><div class="wrap">
+  <div class="prose center"><button class="btn gold" id="db-draw">🎲 Tirer un sujet au sort</button><div id="db-zone"></div></div>
+  <h2 class="mt">Tous les sujets</h2>
+  <div class="grid g2">${E.debates.map(d=>`<div class="card pad row" style="align-items:center;flex-wrap:nowrap"><button class="btn sm light" data-play="${d[1]}">🔊</button><b>${esc(d[0])}</b></div>`).join("")}</div>
+  <div class="note sun mt"><b>Comment débattre au niveau B2</b>Annonce ta position, donne deux arguments avec un exemple chacun, reconnais un argument adverse (« I see your point, but… »), puis propose une solution ou un compromis (« provided that… », « it depends on… »). Les expressions sont dans la <a href="#/etlv/outils">boîte à outils B2</a>.</div>
+  </div></section>`;
+}
+function dbInit(){
+  const b=document.getElementById("db-draw"); if(!b) return; let tm=null;
+  b.onclick=()=>{const d=E.debates[Math.floor(Math.random()*E.debates.length)];clearInterval(tm);let left=60;const z=document.getElementById("db-zone");
+    z.innerHTML=`<div class="say-t" style="font-size:22px;margin-top:14px">${esc(d[0])}</div><div class="clock" id="db-c" style="font-family:Fraunces,serif;font-size:56px;color:var(--navy)">1:00</div><p class="small mut">Préparation : note 3 mots-clés. Ensuite, parle 2 minutes !</p>`;
+    play(d[1]);tm=setInterval(()=>{left--;const c=document.getElementById("db-c");if(!c){clearInterval(tm);return}c.textContent=left>0?`0:${String(left).padStart(2,"0")}`:"🎤 À toi !";if(left<=0)clearInterval(tm)},1000)};
+}
+
+window.PAGES_ETLV = { etlv, theme, lexique, outils, entrainement, debats };
 })();
