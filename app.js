@@ -30,7 +30,8 @@ function home(){
  <div class="grid g4 mt">
  ${[["#/sujets","Sujets 2026 corrigés","Traite chaque question, puis découvre la méthode et le corrigé pas à pas.","1586528116311-ad8dd3c8310d"],["#/methode","Méthode du bac","Verbes de consigne, gestion du temps, synthèse : les clés pour maximiser tes points.","1434030216411-0b793f4b4173"],["#/formules","Formules de gestion","Tous les calculs à connaître, avec exemples et calculatrices interactives.","1554224155-6726b3ff858f"],["#/quiz","Quiz","Un quiz par chapitre et des quiz de révision sur tout le programme.","1513258496099-48168024aec0"]].map(([h,t,p,i])=>`<a class="card" href="${h}"><div class="ph" style="background-image:url('${IMG(i,600,300)}')"></div><div class="bd"><h3>${t}</h3><p>${p}</p></div></a>`).join("")}
  </div></div></section>
- <section class="blk"><div class="wrap"><div class="grid g2" style="align-items:center"><div><div class="eyebrow">Et après le bac ?</div><h2>BUT, BTS, prépa ECT, licences… toutes les voies</h2><p>Les BUT GEA, TC, MLT, GACO de l'IUT d'Aix-Marseille et de Toulon, la prépa ECT du lycée Jean Perrin, une quinzaine de BTS, des parcours types et ${(window.ORIENT?.metiers||[]).length} fiches métiers avec niveau d'études, compétences, salaires et perspectives.</p><div class="row"><a class="btn pri" href="#/orientation">Explorer l'orientation</a><a class="btn light" href="#/metiers">Fiches métiers</a></div></div>
+ <section class="blk" style="padding-bottom:0"><div class="wrap"><a class="card gohome" href="#/grand-oral"><div class="ph" style="background-image:url('${IMG("1557804506-669a67965ba0",900,500)}')"></div><div class="bd"><div class="eyebrow">Nouveau · Terminale</div><h2 style="margin:.1em 0 .3em">🎤 Le Grand oral en STMG</h2><p>Les règles du jeu 2027 (coefficient 12), la méthode minute par minute, un chrono d'entraînement, des questions de jury à tirer au sort et 14 pistes de questions de management, sciences de gestion et numérique ancrées dans des organisations de la région marseillaise.</p><span class="btn gold mt">Préparer mon Grand oral →</span></div></a></div></section>
+ <section class="blk"><div class="wrap"><div class="grid g2" style="align-items:center"><div><div class="eyebrow">Et après le bac ?</div><h2>BUT, BTS, prépa ECT, licences… toutes les voies</h2><p>Les BUT GEA, TC, MLT, GACO de l'IUT d'Aix-Marseille et de Toulon, la prépa ECT du lycée Jean Perrin, une quinzaine de BTS, des parcours types et ${(window.ORIENT?.metiers||[]).length} fiches métiers avec niveau d'études, compétences, salaires et perspectives.</p><div class="row"><a class="btn pri" href="#/orientation">Explorer l'orientation</a><a class="btn gold" href="#/boussole">🧭 Ma boussole d'orientation</a><a class="btn light" href="#/parcoursup">Tutoriel Parcoursup</a></div></div>
  <div class="card"><div class="ph" style="height:300px;background-image:url('${IMG("1523240795612-9a054b0db644",900,600)}')"></div></div></div></div></section>`;
 }
 function niveau(k){
@@ -157,7 +158,7 @@ function progression(){
 // ---------- orientation ----------
 function orientation(){
  const O=window.ORIENT;
- return hero("Orientation après un bac STMG","BUT, BTS, classes préparatoires, licences, écoles : toutes les possibilités, avec les formations proches de Marseille et des parcours types.","1523240795612-9a054b0db644",`<a href="#/">Accueil</a> › Orientation`,`<div class="row mt"><a class="btn gold" href="#/metiers">Fiches métiers</a></div>`)+
+ return hero("Orientation après un bac STMG","BUT, BTS, classes préparatoires, licences, écoles : toutes les possibilités, avec les formations proches de Marseille et des parcours types.","1523240795612-9a054b0db644",`<a href="#/">Accueil</a> › Orientation`,`<div class="row mt"><a class="btn gold" href="#/boussole">🧭 Ma boussole d'orientation</a><a class="btn ghost" href="#/parcoursup">🔎 Tutoriel Parcoursup 2027</a><a class="btn ghost" href="#/metiers">Fiches métiers</a></div>`)+
  `<section class="blk"><div class="wrap"><div class="toc"><a href="#/orientation" data-anchor="o-but">BUT</a><a href="#/orientation" data-anchor="o-bts">BTS</a><a href="#/orientation" data-anchor="o-prepa">Prépa ECT</a><a href="#/orientation" data-anchor="o-autres">Autres voies et réorientation</a><a href="#/orientation" data-anchor="o-parcours">Parcours types</a></div>
  <div class="note"><b>À savoir</b>Les informations (lieux, parcours) sont données à titre indicatif : vérifie-les chaque année sur Parcoursup, sur le site des établissements et lors des journées portes ouvertes (souvent fin janvier – début février). Les BUT sont des diplômes en 3 ans (grade de licence), souvent possibles en alternance à partir de la 2e année.</div>
  <h2 id="o-but" class="mt">Les BUT (bachelors universitaires de technologie)</h2><div class="grid g2">${O.but.map(b=>`<div class="card"><div class="ph" style="background-image:url('${IMG(b.img,700,300)}')"><span class="tag">${b.sigle}</span></div><div class="bd"><h3>${b.sigle} – ${b.nom}</h3><p>${b.pour}</p><h4 class="mt">Parcours</h4><ul class="small">${b.parcours.map(p=>`<li>${p}</li>`).join("")}</ul><p class="small"><b>Où ?</b> ${b.lieux}</p><p class="small"><b>Après ?</b> ${b.apres}</p></div></div>`).join("")}</div>
@@ -188,6 +189,9 @@ function route(){
   case "progression":html=progression();break;
   case "orientation":html=orientation();break;
   case "metiers":html=metiers();break;
+  case "boussole":html=window.PAGES_AV.boussole();break;
+  case "parcoursup":html=window.PAGES_AV.parcoursup();break;
+  case "grand-oral":html=window.PAGES_AV.grandOral();break;
   default:html=home();
  }
  return html;
