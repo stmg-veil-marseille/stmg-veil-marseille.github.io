@@ -128,8 +128,9 @@ function header() {
   return `<div class="top"><span class="me">👤 ${esc(name)}</span><span class="pts">${myScore} pts</span></div>`;
 }
 
-let lastKey = "";
-function render() {
+let lastKey = "", rTimer = null;
+function render() { clearTimeout(rTimer); rTimer = setTimeout(draw, 40); }
+function draw() {
   if (!joined) return;
   if (me.excluded) {
     document.body.classList.add("lock");
@@ -160,10 +161,11 @@ function render() {
     return;
   }
   stopTick();
-  if (st === "reveal" && g.cur) {
+  if (st === "reveal" && g.cur && g.cur.correct != null) {
     const key = `r${q}-${myScore}`;
     if (key === lastKey) return; lastKey = key;
     get(ref(db, `games/${code}/res/${q}/${user.uid}`)).then(s => {
+      if (lastKey !== key) return;
       const r = s.val();
       const good = g.cur.opts[g.cur.correct];
       let cls = "none", t = "Pas de réponse", sub = "";
@@ -178,7 +180,9 @@ function render() {
   }
   if (st === "end") {
     if (lastKey === "end" + myScore) return; lastKey = "end" + myScore;
+    const k2 = lastKey;
     get(ref(db, `games/${code}/scores`)).then(s => {
+      if (lastKey !== k2) return;
       const all = Object.entries(s.val() || {}).sort((a, b) => b[1] - a[1]);
       const rank = all.findIndex(([u]) => u === user.uid) + 1;
       $app.innerHTML = `${header()}<div class="center"><div style="font-size:70px">🏁</div>
