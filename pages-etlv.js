@@ -17,11 +17,13 @@ function play(id, slow){
 // ---------- comparaison de la phrase dite et de la phrase modèle ----------
 const CONTR = {"i'm":"i am","you're":"you are","we're":"we are","they're":"they are","it's":"it is","that's":"that is","don't":"do not","doesn't":"does not","didn't":"did not","can't":"cannot","won't":"will not","isn't":"is not","aren't":"are not","i'd":"i would","i'll":"i will","let's":"let us","there's":"there is","what's":"what is"};
 function words(s){
-  s = s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g," ");
+  s = s.toLowerCase().replace(/[’']/g,"'").replace(/-/g," ").replace(/[^a-z0-9' ]+/g," ")
+       .replace(/isation/g,"ization").replace(/ise\b/g,"ize").replace(/ised\b/g,"ized").replace(/our\b/g,"or").replace(/centre/g,"center").replace(/programme/g,"program").replace(/\be mail/g,"email");
   return s.split(/\s+/).filter(Boolean).flatMap(w=>(CONTR[w]||w).split(" ")).map(w=>w.replace(/'s$/,"").replace(/'/g,""));
 }
 function compare(target, said){
-  const T = words(target), S = words(said);
+  const T = words(target), S0 = words(said), TS = new Set(T), S = [];
+  for(let k=0;k<S0.length;k++){ if(k+1<S0.length && !TS.has(S0[k]) && TS.has(S0[k]+S0[k+1])){ S.push(S0[k]+S0[k+1]); k++; } else S.push(S0[k]); }
   const n=T.length, m=S.length, dp=[...Array(n+1)].map(()=>new Array(m+1).fill(0));
   for(let i=n-1;i>=0;i--) for(let j=m-1;j>=0;j--) dp[i][j] = T[i]===S[j] ? dp[i+1][j+1]+1 : Math.max(dp[i+1][j], dp[i][j+1]);
   const ok = new Array(n).fill(false); let i=0,j=0;
