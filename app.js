@@ -19,6 +19,7 @@ function home(){
  const nQ=Object.values(window.QCM||{}).reduce((a,b)=>a+b.length,0)+CH.reduce((a,c)=>a+c.vf.length,0);
  return `<section class="hero"><div class="bgimg" style="background-image:url('${IMG("1576244348464-c7d393b6dfc0",1800,800)}')"></div><div class="wrap">
  <span class="pill">Lycée Simone Veil · Marseille · série STMG</span>
+ <p class="credit">Site conçu par <b>Réda Bensaad</b>, professeur agrégé d'économie-gestion, pour les élèves de STMG du lycée Simone Veil et pour tout élève candidat au bac STMG.</p>
  <h1>Réussir en <em>sciences de gestion</em>,<br>de la 1re au bac… et après</h1>
  <p class="lead">Cours complets, fiches, activités corrigées, quiz, méthode du bac, sujets 2026 corrigés question par question et toutes les pistes d'orientation après un bac STMG.</p>
  <div class="row mt"><a class="btn gold" href="#/niveau/T">Terminale MSGN</a><a class="btn ghost" href="#/niveau/M">1re Management</a><a class="btn ghost" href="#/niveau/S">1re Sciences de gestion</a></div>
@@ -30,6 +31,7 @@ function home(){
  <div class="grid g4 mt">
  ${[["#/sujets","Sujets 2026 corrigés","Traite chaque question, puis découvre la méthode et le corrigé pas à pas.","1586528116311-ad8dd3c8310d"],["#/methode","Méthode du bac","Verbes de consigne, gestion du temps, synthèse : les clés pour maximiser tes points.","1434030216411-0b793f4b4173"],["#/formules","Formules de gestion","Tous les calculs à connaître, avec exemples et calculatrices interactives.","1554224155-6726b3ff858f"],["#/quiz","Quiz","Un quiz par chapitre et des quiz de révision sur tout le programme.","1513258496099-48168024aec0"]].map(([h,t,p,i])=>`<a class="card" href="${h}"><div class="ph" style="background-image:url('${IMG(i,600,300)}')"></div><div class="bd"><h3>${t}</h3><p>${p}</p></div></a>`).join("")}
  </div></div></section>
+ <section class="blk" style="padding-bottom:0"><div class="wrap"><div class="eyebrow">Parcoursup 2027</div><h2>Le calendrier en un coup d'œil</h2>${window.PAGES_AV.psStrip()}<div class="row mt"><a class="btn pri" href="#/parcoursup">Le tutoriel Parcoursup complet</a><a class="btn light" href="https://www.parcoursup.gouv.fr/calendrier" target="_blank" rel="noopener">Calendrier officiel ↗</a></div></div></section>
  <section class="blk" style="padding-bottom:0"><div class="wrap"><a class="card gohome" href="#/grand-oral"><div class="ph" style="background-image:url('${IMG("1557804506-669a67965ba0",900,500)}')"></div><div class="bd"><div class="eyebrow">Nouveau · Terminale</div><h2 style="margin:.1em 0 .3em">🎤 Le Grand oral en STMG</h2><p>Les règles du jeu 2027 (coefficient 12), la méthode minute par minute, un chrono d'entraînement, des questions de jury à tirer au sort et 14 pistes de questions de management, sciences de gestion et numérique ancrées dans des organisations de la région marseillaise.</p><span class="btn gold mt">Préparer mon Grand oral →</span></div></a></div></section>
  <section class="blk"><div class="wrap"><div class="grid g2" style="align-items:center"><div><div class="eyebrow">Et après le bac ?</div><h2>BUT, BTS, prépa ECT, licences… toutes les voies</h2><p>Les BUT GEA, TC, MLT, GACO de l'IUT d'Aix-Marseille et de Toulon, la prépa ECT du lycée Jean Perrin, une quinzaine de BTS, des parcours types et ${(window.ORIENT?.metiers||[]).length} fiches métiers avec niveau d'études, compétences, salaires et perspectives.</p><div class="row"><a class="btn pri" href="#/orientation">Explorer l'orientation</a><a class="btn gold" href="#/boussole">🧭 Ma boussole d'orientation</a><a class="btn light" href="#/parcoursup">Tutoriel Parcoursup</a></div></div>
  <div class="card"><div class="ph" style="height:300px;background-image:url('${IMG("1523240795612-9a054b0db644",900,600)}')"></div></div></div></div></section>`;
@@ -98,7 +100,7 @@ function quizNiveau(k){
 // ---------- sujets ----------
 function sujets(){
  return hero("Sujets du bac 2026 corrigés","Les 7 sujets officiels de management, sciences de gestion et numérique de la session 2026. Pour chacun : le sujet en PDF et un corrigé rédigé pour ce site, question par question, avec la méthode.","1586528116311-ad8dd3c8310d",`<a href="#/">Accueil</a> › Sujets`)+
- `<section class="blk"><div class="wrap"><div class="note sun"><b>Comment travailler un sujet ?</b>Ouvre le sujet en PDF, lis le contexte et les documents, puis traite chaque question dans le cadre prévu. Clique sur « Méthode » si tu bloques, puis compare avec le corrigé. Tu peux aussi activer le <b>mode pas à pas</b> : les questions s'affichent une par une. Ces corrigés sont des propositions rédigées pour le site ; ce ne sont pas les corrigés officiels.</div>
+ `<section class="blk"><div class="wrap"><div class="note coral"><b>⚠️ Prends du recul sur ces corrigés</b>Les corrigés proposés sur ce site sont <b>des propositions, perfectibles</b>, rédigées pour t'aider à t'entraîner : ce ne sont pas les corrigés officiels. D'autres réponses, d'autres exemples ou d'autres plans peuvent être tout aussi justes, voire meilleurs. Compare, critique, discute-en avec ton professeur : c'est ainsi que tu progresses.</div><div class="note sun"><b>Comment travailler un sujet ?</b>Ouvre le sujet en PDF, lis le contexte et les documents, puis traite chaque question dans le cadre prévu. Clique sur « Méthode » si tu bloques, puis compare avec le corrigé. Tu peux aussi activer le <b>mode pas à pas</b> : les questions s'affichent une par une. Ces corrigés sont des propositions rédigées pour le site ; ce ne sont pas les corrigés officiels.</div>
  <div class="grid g3 mt">${window.SUJETS.map(s=>`<a class="card" href="#/sujet/${s.id}"><div class="ph" style="background-image:url('${IMG(s.img,600,300)}')"><span class="tag">${esc(s.lieu)}</span></div><div class="bd"><h3>${esc(s.titre)}</h3><p>${esc(s.pitch)}</p></div></a>`).join("")}</div></div></section>`;
 }
 function sujet(id,mode){
@@ -112,7 +114,7 @@ function sujet(id,mode){
   setTimeout(()=>document.querySelectorAll("[data-pas]").forEach(b=>b.onclick=()=>{store.set("pas_"+id,+b.dataset.pas);render()}),0);
  } else body=s.dossiers.map(d=>`<h2 class="mt">${esc(d.t)} <span class="chip">${d.pts} points</span></h2><p class="mut">${esc(d.docs)}</p>${d.qs.map(q=>sqBlock(id,q)).join("")}`).join("");
  return hero(esc(s.titre),esc(s.pitch),s.img,`<a href="#/">Accueil</a> › <a href="#/sujets">Sujets</a> › ${esc(s.lieu)}`,`<div class="row mt"><a class="btn gold" href="${s.pdf}" target="_blank" rel="noopener">📄 Ouvrir le sujet officiel (PDF)</a></div>`)+
- `<section class="blk"><div class="wrap"><div class="prose"><h3>Le contexte</h3><p>${esc(s.contexte)}</p><div class="pb">❓ ${esc(s.pb)}</div><div class="tw"><table><tr><th>Dossier</th><th>Barème</th></tr>${s.dossiers.map(d=>`<tr><td>${esc(d.t)}</td><td>${d.pts} / 100</td></tr>`).join("")}</table></div></div>
+ `<section class="blk"><div class="wrap"><div class="note coral"><b>⚠️ Prends du recul sur ces corrigés</b>Le corrigé de ce sujet sont <b>des propositions, perfectibles</b>, rédigées pour t'aider à t'entraîner : ce ne sont pas les corrigés officiels. D'autres réponses, d'autres exemples ou d'autres plans peuvent être tout aussi justes, voire meilleurs. Compare, critique, discute-en avec ton professeur : c'est ainsi que tu progresses.</div><div class="prose"><h3>Le contexte</h3><p>${esc(s.contexte)}</p><div class="pb">❓ ${esc(s.pb)}</div><div class="tw"><table><tr><th>Dossier</th><th>Barème</th></tr>${s.dossiers.map(d=>`<tr><td>${esc(d.t)}</td><td>${d.pts} / 100</td></tr>`).join("")}</table></div></div>
  <div class="tabs mt"><button class="${mode!=="pas"?"on":""}" data-go="#/sujet/${id}">📋 Toutes les questions</button><button class="${mode==="pas"?"on":""}" data-go="#/sujet/${id}/pas">👣 Mode pas à pas</button></div>${body}</div></section>`;
 }
 function sqBlock(sid,q){
@@ -192,6 +194,7 @@ function route(){
   case "boussole":html=window.PAGES_AV.boussole();break;
   case "parcoursup":html=window.PAGES_AV.parcoursup();break;
   case "grand-oral":html=window.PAGES_AV.grandOral();break;
+  case "etlv":html=p[1]?window.PAGES_ETLV.theme(p[1]):window.PAGES_ETLV.etlv();break;
   default:html=home();
  }
  return html;

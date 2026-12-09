@@ -73,7 +73,7 @@ function parcoursup(){
  return hero("Parcoursup 2027 : le tutoriel","Le calendrier, comment chercher une formation pas à pas, lire une fiche, construire tes vœux et comprendre les réponses.","1434030216411-0b793f4b4173",`<a href="#/">Accueil</a> › <a href="#/orientation">Orientation</a> › Parcoursup`,`<div class="row mt"><a class="btn gold" href="https://www.parcoursup.gouv.fr" target="_blank" rel="noopener">Ouvrir Parcoursup ↗</a><a class="btn ghost" href="#/boussole">🧭 Faire ma boussole d'orientation</a></div>`)+
  `<section class="blk"><div class="wrap">
  <div class="toc"><a href="#/parcoursup" data-anchor="p-cal">Calendrier</a><a href="#/parcoursup" data-anchor="p-tuto">Chercher une formation</a><a href="#/parcoursup" data-anchor="p-suivi">Mon tableau de suivi</a><a href="#/parcoursup" data-anchor="p-rep">Les réponses</a><a href="#/parcoursup" data-anchor="p-liens">Liens utiles</a></div>
- <h2 id="p-cal">📅 Le calendrier 2026-2027</h2>
+ <h2 id="p-cal">📅 Le calendrier 2026-2027</h2>${psStrip()}
  <div class="tl">${A.PS_CAL.map(c=>`<div class="tli"><div class="tld">${c[0]}</div><div class="tlc"><b>${c[1]}</b><p class="small">${c[2]}</p></div></div>`).join("")}</div>
  <div class="note coral"><b>Les deux dates à ne pas rater</b>Le <b>11 mars 2027</b> pour formuler tes vœux et le <b>1er avril 2027</b> pour compléter ton dossier et confirmer chaque vœu. Note-les dès maintenant dans ton téléphone.</div>
  <h2 id="p-tuto" class="mt">🔎 Chercher une formation pas à pas</h2>
@@ -231,5 +231,10 @@ function goInit(){
  gen();
 }
 
-window.PAGES_AV={boussole,parcoursup,grandOral};
+function psStrip(){
+ const D=[["17 déc.","Ouverture du site",Date.UTC(2026,11,16,23,0)],["18 janv.","Inscription et vœux",Date.UTC(2027,0,17,23,0)],["11 mars","Fin des vœux",Date.UTC(2027,2,11,22,59)],["1er avril","Confirmation",Date.UTC(2027,3,1,21,59)],["1er juin","Premières réponses",Date.UTC(2027,4,31,22,0)],["4-7 juin","Classement des vœux en attente",Date.UTC(2027,5,3,22,0)],["10 juin","Phase complémentaire",Date.UTC(2027,5,9,22,0)],["10 juillet","Fin de la phase principale",Date.UTC(2027,6,9,22,0)]];
+ const now=Date.now(), nx=D.findIndex(d=>d[2]>now);
+ return `<div class="psstrip">${D.map((d,i)=>`<div class="pss ${i<nx||nx<0?"past":i===nx?"next":""}"><b>${d[0]}</b><span>${d[1]}</span>${i===nx?`<em>dans ${Math.ceil((d[2]-now)/86400000)} j</em>`:""}</div>`).join("")}</div>`;
+}
+window.PAGES_AV={boussole,parcoursup,grandOral,psStrip};
 })();
