@@ -245,8 +245,8 @@ window.addEventListener("pagehide", registerExit);
 
 // ---------- démarrage ----------
 (async () => {
-  try { user = await login(); }
-  catch (e) { $app.innerHTML = `<div class="center"><div class="big">Connexion impossible</div><p>Vérifie ta connexion internet puis recharge la page.</p></div>`; return; }
+  try { user = await Promise.race([login(), new Promise((_, rej) => setTimeout(() => rej(new Error("délai")), 15000))]); }
+  catch (e) { $app.innerHTML = `<div class="center"><div class="big">Connexion impossible</div><p>Vérifie ta connexion internet (wifi ou 4G), ferme les autres onglets de ce jeu puis recharge la page.</p><button class="btn" onclick="location.reload()">Recharger</button></div>`; return; }
   const saved = JSON.parse(localStorage.getItem("defiJoin") || "{}");
   const urlCode = params.get("code");
   // Retour automatique dans la partie après un rechargement
