@@ -72,7 +72,7 @@ function parcoursup(){
  const tracker=store.get("ps_tracker",[]);
  return hero("Parcoursup 2027 : le tutoriel","Le calendrier, comment chercher une formation pas à pas, lire une fiche, construire tes vœux et comprendre les réponses.","1434030216411-0b793f4b4173",`<a href="#/">Accueil</a> › <a href="#/orientation">Orientation</a> › Parcoursup`,`<div class="row mt"><a class="btn gold" href="https://www.parcoursup.gouv.fr" target="_blank" rel="noopener">Ouvrir Parcoursup ↗</a><a class="btn ghost" href="#/boussole">🧭 Faire ma boussole d'orientation</a></div>`)+
  `<section class="blk"><div class="wrap">
- <div class="toc"><a href="#/parcoursup" data-anchor="p-cal">Calendrier</a><a href="#/parcoursup" data-anchor="p-tuto">Chercher une formation</a><a href="#/parcoursup" data-anchor="p-suivi">Mon tableau de suivi</a><a href="#/parcoursup" data-anchor="p-rep">Les réponses</a><a href="#/parcoursup" data-anchor="p-liens">Liens utiles</a></div>
+ <div class="toc"><a href="#/parcoursup" data-anchor="p-cal">Calendrier</a><a href="#/parcoursup" data-anchor="p-tuto">Chercher une formation</a><a href="#/parcoursup" data-anchor="p-suivi">Mon tableau de suivi</a><a href="#/parcoursup" data-anchor="p-rep">Les réponses</a><a href="#/parcoursup" data-anchor="p-liens">Liens utiles</a><a href="#/projet-motive">✍️ Projet motivé</a></div>
  <h2 id="p-cal">📅 Le calendrier 2026-2027</h2>${psStrip()}
  <div class="tl">${A.PS_CAL.map(c=>`<div class="tli"><div class="tld">${c[0]}</div><div class="tlc"><b>${c[1]}</b><p class="small">${c[2]}</p></div></div>`).join("")}</div>
  <div class="note coral"><b>Les deux dates à ne pas rater</b>Le <b>11 mars 2027</b> pour formuler tes vœux et le <b>1er avril 2027</b> pour compléter ton dossier et confirmer chaque vœu. Note-les dès maintenant dans ton téléphone.</div>
@@ -86,12 +86,12 @@ function parcoursup(){
    <li><b>Pas de classement</b> : tes vœux ne sont pas classés au départ, les formations ne voient pas tes autres choix.</li>
    <li><b>Pense à l'apprentissage</b> : jusqu'à 10 vœux supplémentaires.</li>
    <li><b>Ne mets pas de vœu « pour faire plaisir »</b> : uniquement des formations où tu irais vraiment.</li></ul></div>
-  <div class="prose"><h3>Le projet de formation motivé</h3><p class="small">1 500 caractères au maximum par vœu, soit 10 à 15 lignes. Une structure simple :</p><ol class="small">
+  <div class="prose"><h3>Le projet de formation motivé</h3><p class="small">Demandé <b>uniquement par les formations qui en ont besoin</b> (regarde chaque fiche) : 1 500 caractères au maximum, soit 10 à 15 lignes. Une structure simple :</p><ol class="small">
    <li><b>Pourquoi cette formation ?</b> Ce qui t'attire précisément (un cours, un parcours, l'alternance, un débouché).</li>
    <li><b>Pourquoi toi ?</b> Ce que la série STMG t'a apporté (ton enseignement spécifique, un projet, une étude), tes qualités avec un exemple.</li>
    <li><b>Comment t'es-tu renseigné(e) ?</b> Portes ouvertes, échange avec des étudiants, immersion, salon.</li>
    <li><b>Et après ?</b> Le métier ou la poursuite d'études que tu vises.</li></ol>
-   <p class="small mut">Astuce : rédige d'abord dans un document, fais-le relire par un professeur, puis colle-le dans Parcoursup. Les notes de ta boussole d'orientation peuvent t'aider.</p></div>
+   <p class="small mut">Astuce : rédige d'abord dans un document, fais-le relire par un professeur, puis colle-le dans Parcoursup. Les notes de ta boussole d'orientation peuvent t'aider.</p><a class="btn sm gold" href="#/projet-motive">✍️ Méthode, exemples et assistant de rédaction</a><p class="small mut">La rubrique obligatoire « Autres projets » : <a href="#/projet-motive/autres">ce qu'il faut répondre</a>.</p></div>
  </div>
  <h2 id="p-suivi" class="mt">📋 Mon tableau de suivi</h2>
  <p class="mut">Note ici les formations qui t'intéressent. Le tableau reste enregistré sur ton appareil.</p>

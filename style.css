@@ -168,3 +168,13 @@ table.lx{width:100%;border-collapse:collapse}.lx td{border-bottom:1px solid var(
 .axes{padding-left:0;list-style:none}.axes li{padding:6px 0 6px 26px;position:relative}.axes li:before{position:absolute;left:0;font-weight:900}
 .axes .ax0:before{content:"✅"}.axes .ax1:before{content:"⚠️"}.axes .ax2:before{content:"🎯"}
 .techs b{color:var(--navy)}
+/* ---- Projet de formation motivé ---- */
+.pchips{margin:6px 0 8px}.pchip{border:2px solid var(--line);background:#fff;color:var(--ink2);border-radius:99px;padding:6px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-align:left;transition:.12s}
+.pchip:hover{border-color:var(--pri2)}.pchip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.pfm-side{position:sticky;top:150px}.pfm-count{margin-top:8px;font-size:14px;padding:8px 12px;border-radius:10px}
+.pfm-count.ok{background:var(--okbg);color:var(--ok)}.pfm-count.mid{background:var(--sunbg);color:#7a5600}.pfm-count.ko{background:var(--coralbg);color:var(--coral)}
+#pfm-q .gi{margin-top:6px}#pfm-q select.gi{background:#fff}
+@media(max-width:1000px){.pfm-grid{grid-template-columns:1fr}.pfm-side{position:static}}
+@media(min-width:1101px){.menu{flex-wrap:nowrap}.menu a{padding:7px 5px;font-size:14px;white-space:nowrap}.logo small{display:none}}
+@media(max-width:1180px) and (min-width:1101px){.menu a{padding:6px 4px;font-size:13.5px}}
+@media(max-width:700px){.tabs{flex-wrap:nowrap;overflow-x:auto;top:0}.tabs button{white-space:nowrap;padding:10px 12px}}
