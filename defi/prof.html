@@ -88,6 +88,12 @@ tfoot td{font-weight:900;color:var(--pri);background:#fafbff}
 #toasts{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:20;max-width:380px}
 .toast{background:#fff;border-left:8px solid #c77700;border-radius:12px;padding:14px 16px;font-weight:900;box-shadow:0 10px 30px rgba(0,0,0,.2);animation:pop .3s}
 .toast.x{border-color:var(--ko)}
+.soundbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px}
+.soundbar .btn{font-size:15px;padding:8px 12px}.soundbar .mute{font-size:14px}
+#cdwn{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle at 50% 40%,#2b3a8f,#141d4d 70%);color:#fff}
+#cdwn.on{display:flex}#cdwn .n{font-family:Fraunces,serif;font-size:min(40vw,320px);line-height:1;animation:zoom 1s ease-out both;color:#fff;text-shadow:0 10px 50px rgba(0,0,0,.4)}
+#cdwn .n.go{color:#f2b134}#cdwn .s{font-weight:900;font-size:26px;opacity:.85;margin-top:10px}
+@keyframes zoom{0%{transform:scale(2.2);opacity:0}25%{opacity:1}100%{transform:scale(.9);opacity:.95}}
 </style></head>
 <body>
 <header><div class="hw">
@@ -105,10 +111,13 @@ tfoot td{font-weight:900;color:var(--pri);background:#fafbff}
   <section class="view" id="v-track"></section>
 </main>
 <div id="toasts"></div>
+<div id="cdwn"><div class="n" id="cdn">3</div><div class="s" id="cds">Prêts ?</div></div>
 
 <script type="module">
 import { db, ref, set, get, update, onValue, serverTimestamp, login, serverNow, COLORS, SHAPES, esc } from "./fb.js";
 import { QUIZ } from "./questions.js?v=1";
+import { musicStart, musicStop, isPlaying, countdownSound, setCustomFile, clearCustomFile, loadCustomFile } from "./son.js?v=1";
+let customName = null; loadCustomFile().then(n => { customName = n; });
 
 const QS = QUIZ.questions, N = QS.length, DUR = QUIZ.duree, MAX_EXITS = 2;
 const $g = document.getElementById("v-game"), $t = document.getElementById("v-track");
@@ -150,6 +159,7 @@ async function newGame() {
   localStorage.setItem("defiHistory", JSON.stringify(h.slice(0, 30)));
   localStorage.setItem("defiCode", c);
   open(c, false);
+  musicStart();
 }
 
 function open(c, ro) {
@@ -173,6 +183,18 @@ function watchExits() {
     }
   }
   prevExits = cur;
+}
+
+// Lancement avec compte à rebours 3, 2, 1, GO
+function launch() {
+  musicStop(0.4);
+  const ov = document.getElementById("cdwn"), n = document.getElementById("cdn"), sub = document.getElementById("cds");
+  setTimeout(() => {
+    countdownSound(); ov.classList.add("on");
+    const steps = [["3", "Prêts ?"], ["2", "Téléphones en main…"], ["1", "Concentration !"], ["GO !", "C'est parti !"]];
+    steps.forEach(([v, t], k) => setTimeout(() => { n.textContent = v; n.className = "n" + (k === 3 ? " go" : ""); sub.textContent = t; void n.offsetWidth; n.style.animation = "none"; void n.offsetWidth; n.style.animation = ""; }, k * 1000));
+    setTimeout(() => { ov.classList.remove("on"); startQ(0); }, 3900);
+  }, 450);
 }
 
 async function startQ(i) {
@@ -282,14 +304,21 @@ function renderGame() {
       <div class="card">
         <h2>Joueurs connectés : ${p.length}</h2>
         <div class="chips">${p.map(([u, v]) => `<span class="chip">${esc(v.name)}<button title="Retirer" data-k="${esc(u)}">×</button></span>`).join("") || '<span class="mute">En attente des élèves…</span>'}</div>
+        <div class="soundbar"><button class="btn l" id="bMus">${isPlaying() ? "🔇 Couper la musique" : "🔊 Lancer la musique"}</button>
+          <label class="btn l" style="cursor:pointer">🎵 Utiliser ma musique<input type="file" accept="audio/*" id="fMus" hidden></label>
+          ${customName ? `<span class="mute">Musique : <b>${esc(customName)}</b> <button class="btn l s" id="bMusX" title="Revenir à la musique du jeu">✕</button></span>` : `<span class="mute">Musique originale du Défi STMG</span>`}</div>
         <p class="mute">📵 Règle : changer d'onglet ou d'application = une sortie. Deux sorties tolérées, exclusion à la 3e. Tu es alerté en direct.</p>
         <div class="actions"><button class="btn big" id="bGo" ${p.length ? "" : "disabled"}>Lancer la partie ▶</button></div>
       </div></div>`;
     $g.querySelectorAll(".chip button").forEach(b => b.onclick = () => kick(b.dataset.k));
-    document.getElementById("bGo").onclick = () => startQ(0);
+    document.getElementById("bGo").onclick = e => { e.target.disabled = true; launch(); };
+    document.getElementById("bMus").onclick = () => { if (isPlaying()) musicStop(0.4); else musicStart(); lastGameKey = ""; renderGame(); };
+    document.getElementById("fMus").onchange = async ev => { const f = ev.target.files[0]; if (!f) return; const was = isPlaying(); musicStop(0.2); customName = await setCustomFile(f); setTimeout(() => { musicStart(); lastGameKey = ""; renderGame(); }, 300); };
+    const bx = document.getElementById("bMusX"); if (bx) bx.onclick = async () => { musicStop(0.2); await clearCustomFile(); customName = null; setTimeout(() => { musicStart(); lastGameKey = ""; renderGame(); }, 300); };
     return;
   }
 
+  if (st !== "lobby" && isPlaying()) musicStop(0.5);
   if (st === "question") {
     const Q = QS[q];
     $g.innerHTML = `
